@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06182f">
+<title>ENTARTICA — Mobile App Demo</title>
+<style>
+:root{
+  --navy:#06182f;--navy2:#0a2d50;--blue:#0b75a8;--cyan:#22c7dc;
+  --gold:#d9ad54;--gold2:#f5d78a;--bg:#f4f7fa;--card:#fff;
+  --text:#102033;--muted:#718096;--line:#e3e9ef;--green:#15966a;
+  --danger:#c94a4a;--shadow:0 12px 35px rgba(5,25,45,.10);
+}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#dfe6ec;color:var(--text)}
+button,input,select{font:inherit}.app{width:100%;max-width:430px;min-height:100vh;margin:auto;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 0 50px rgba(0,0,0,.18)}
+.screen{display:none;min-height:100vh}.screen.active{display:block}
+.hidden{display:none!important}
+.splash{background:linear-gradient(145deg,#041225,#0b3d66 65%,#0aa4bb);color:white;display:flex!important;align-items:center;justify-content:center;text-align:center;padding:30px}
+.splash-logo{width:92px;height:92px;border:1px solid rgba(255,255,255,.4);border-radius:28px;display:grid;place-items:center;margin:auto;background:rgba(255,255,255,.08);box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.splash-logo span{font-size:30px;font-weight:900;color:var(--gold2)}.splash h1{letter-spacing:2px;font-size:27px;margin:22px 0 5px}.splash p{opacity:.75;font-size:12px;letter-spacing:1.5px}.loader{width:145px;height:4px;background:#ffffff22;border-radius:99px;margin:30px auto 0;overflow:hidden}.loader i{display:block;width:45%;height:100%;background:var(--gold2);animation:load 1.3s infinite}@keyframes load{to{transform:translateX(240%)}} 
+.auth{padding:32px 22px;background:linear-gradient(160deg,#06182f 0 36%,var(--bg) 36%);min-height:100vh}.auth-card{background:white;border-radius:25px;padding:24px;box-shadow:var(--shadow);margin-top:30px}.brand-small{color:white;font-weight:900;letter-spacing:1.5px;font-size:18px}.brand-small span{color:var(--gold2)}.auth h2{margin:0 0 7px;font-size:25px}.sub{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 20px}.field-label{display:block;font-size:11px;font-weight:800;margin:14px 0 6px}.input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;outline:none;background:#fbfcfd}.input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,199,220,.12)}.btn{border:0;border-radius:13px;padding:13px 16px;font-weight:800;cursor:pointer;transition:.18s}.btn:active{transform:scale(.98)}.primary{background:var(--navy);color:#fff}.gold{background:var(--gold);color:#182331}.outline{background:#fff;border:1px solid var(--line);color:var(--text)}.full{width:100%}.center{text-align:center}.tiny{font-size:10px;color:var(--muted)}.topbar{height:62px;background:rgba(6,24,47,.98);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 17px;position:sticky;top:0;z-index:20}.brand{font-weight:900;letter-spacing:1px;font-size:15px}.brand span{color:var(--gold2)}.avatar-mini{width:35px;height:35px;border-radius:50%;background:var(--gold2);color:var(--navy);display:grid;place-items:center;font-weight:900;cursor:pointer}.content{padding-bottom:88px}.hero{padding:25px 18px 28px;color:white;background:linear-gradient(145deg,#06182f,#0a416e 60%,#0eb5c9);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:#ffffff0c;right:-100px;bottom:-130px}.eyebrow{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#b9f2f7;font-weight:800}.hero h1{font-size:30px;line-height:1.05;margin:9px 0}.hero p{font-size:12px;line-height:1.5;color:#d8eff5;max-width:330px}.searchbox{margin-top:18px;background:white;color:var(--muted);padding:14px;border-radius:14px;display:flex;align-items:center;gap:9px;box-shadow:0 15px 30px rgba(0,0,0,.14);cursor:pointer}.section{padding:18px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.section-title{font-size:17px;font-weight:900;margin:0}.link{font-size:11px;color:var(--blue);font-weight:800;cursor:pointer}.banner{margin:0 18px 2px;padding:16px;border-radius:17px;background:linear-gradient(115deg,#072a4b,#0b7e9e);color:#fff;box-shadow:var(--shadow)}.banner b{font-size:16px}.banner p{font-size:11px;color:#d6f3f6;margin:5px 0 12px}.hscroll{display:flex;gap:10px;overflow:auto;padding-bottom:4px;scrollbar-width:none}.hscroll::-webkit-scrollbar{display:none}.chip{white-space:nowrap;background:#fff;border:1px solid var(--line);padding:9px 12px;border-radius:99px;font-size:11px;font-weight:800}.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 5px 18px rgba(20,50,80,.05)}.visual{height:110px;background:linear-gradient(145deg,#0a3155,#10b7ca);color:#fff;padding:12px;display:flex;align-items:flex-end;font-weight:900}.card-body{padding:12px}.card h3{font-size:13px;margin:0 0 5px}.muted{font-size:10px;color:var(--muted);line-height:1.45}.price{font-weight:900;font-size:13px;margin:8px 0}.small-btn{width:100%;padding:9px;border:0;border-radius:10px;background:var(--navy);color:#fff;font-size:11px;font-weight:800;cursor:pointer}.list{display:flex;flex-direction:column;gap:10px}.list-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;display:flex;gap:12px;align-items:center}.list-icon{width:46px;height:46px;border-radius:13px;background:#e8f7fa;display:grid;place-items:center;font-size:20px;flex:none}.grow{flex:1}.map-btn{border:0;background:#eaf6f8;color:#08627a;border-radius:10px;padding:9px 10px;font-size:10px;font-weight:800}.bottom{position:fixed;z-index:30;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);background:#fff;border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr)}.nav{border:0;background:none;color:#8793a2;font-size:9px;font-weight:800;cursor:pointer}.nav b{display:block;font-size:18px;line-height:20px;margin-bottom:2px}.nav.active{color:var(--blue)}.modal{position:fixed;z-index:100;inset:0;background:rgba(3,17,33,.68);display:none;align-items:flex-end}.modal.show{display:flex}.sheet{width:min(430px,100%);background:#fff;border-radius:23px 23px 0 0;padding:20px;max-height:91vh;overflow:auto}.close{float:right;border:0;width:32px;height:32px;border-radius:50%;background:#edf1f4;cursor:pointer;font-size:18px}.sheet h2{margin:0 40px 6px 0;font-size:21px}.stepbar{display:flex;gap:5px;margin:15px 0}.stepbar span{height:4px;flex:1;border-radius:10px;background:#e7edf2}.stepbar span.on{background:var(--cyan)}.summary{background:#f7fafc;border:1px solid var(--line);padding:13px;border-radius:14px}.summary-row{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin:8px 0}.total{font-size:16px;font-weight:900}.notice{background:#fff8df;border:1px solid #eedc99;padding:11px;border-radius:12px;font-size:11px;line-height:1.5}.success{text-align:center;padding:8px 0 12px}.success-mark{width:65px;height:65px;border-radius:50%;background:#e5f7ef;color:var(--green);display:grid;place-items:center;font-size:31px;margin:5px auto 13px}.status{display:inline-block;padding:5px 8px;border-radius:99px;background:#e5f7ef;color:#08734e;font-size:9px;font-weight:900}.qr{width:150px;height:150px;margin:16px auto;background:repeating-conic-gradient(#111 0 8deg,#fff 8deg 16deg);border:10px solid #fff;box-shadow:0 0 0 1px #dce2e7}.profile{background:linear-gradient(145deg,#06182f,#0b5c83);color:#fff;padding:25px 18px;border-radius:0 0 23px 23px}.avatar{width:58px;height:58px;border-radius:50%;background:var(--gold2);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:22px}.booking{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}.empty{background:#fff;border:1px dashed #cfd8e1;padding:22px;border-radius:16px;text-align:center;color:var(--muted);font-size:12px}.toast{position:fixed;z-index:200;left:50%;transform:translateX(-50%);bottom:90px;background:#071a31;color:#fff;padding:11px 15px;border-radius:12px;font-size:11px;display:none;max-width:390px;box-shadow:var(--shadow)}.toast.show{display:block}@media(min-width:700px){body{padding:25px 0}.app{border-radius:25px;min-height:calc(100vh - 50px)}.topbar{border-radius:25px 25px 0 0}}\n</style>
+</head>
+<body>
+<div class="app">
+<section id="splash" class="screen splash">
+  <div><div class="splash-logo"><span>E</span></div><h1>ENTARTICA</h1><p>SEA WORLD • ADVENTURE • EXPERIENCES</p><div class="loader"><i></i></div></div>
+</section>
+
+<section id="auth" class="screen auth">
+  <div class="brand-small">ENTARTICA <span>SEAWORLD</span></div>
+  <div class="auth-card" id="authCard"></div>
+</section>
+
+<section id="appHome" class="screen">
+<header class="topbar"><div class="brand">ENTARTICA <span>SEAWORLD</span></div><div class="avatar-mini" id="topAvatar" onclick="showScreen('account')">G</div></header>
+<main class="content">
+<section id="homeView" class="page-view">
+  <div class="hero">
+    <div class="eyebrow">Adventure • Leisure • Sea Breeze</div>
+    <h1>Weekend Getaway<br>Redefined.</h1>
+    <p>Discover water adventures, boating, celebrations and memorable experiences across Entartica destinations.</p>
+    <div class="searchbox" onclick="openBooking()">🔎 <span>Where do you want to go?</span></div>
+  </div>
+  <div class="banner"><b>10% OFF on Online Booking</b><p>Use <strong>ENTARTICA10</strong> during demo checkout.</p><button class="btn gold" onclick="openBooking()">Book Now →</button></div>
+  <div class="section">
+    <div class="section-head"><h2 class="section-title">Find a Park Near You</h2><span class="link" onclick="useGPS()">📍 Use GPS</span></div>
+    <div id="nearbyList" class="list"></div>
+  </div>
+  <div class="section"><div class="section-head"><h2 class="section-title">Popular Experiences</h2><span class="link" onclick="showTab('rides')">View all</span></div><div id="homeRides" class="cards"></div></div>
+</section>
+
+<section id="parksView" class="page-view hidden"><div class="section"><div class="section-head"><h2 class="section-title">Entartica Parks</h2><span class="link" onclick="useGPS()">📍 GPS</span></div><p class="muted">Select a destination to explore and book experiences.</p><div id="parkList" class="list"></div></div></section>
+
+<section id="ridesView" class="page-view hidden"><div class="section"><div class="section-head"><h2 class="section-title">Rides & Experiences</h2></div><div class="hscroll"><span class="chip">All</span><span class="chip">Water Sports</span><span class="chip">Boating</span><span class="chip">Family</span><span class="chip">Celebrations</span></div><div style="height:12px"></div><div id="rideGrid" class="cards"></div></div></section>
+
+<section id="bookingsView" class="page-view hidden"><div class="section"><div class="section-head"><h2 class="section-title">My Bookings</h2><span class="link" onclick="openBooking()">+ New Booking</span></div><div id="bookingList"></div></div></section>
+
+<section id="accountView" class="page-view hidden">
+  <div class="profile"><div class="avatar" id="profileAvatar">G</div><h2 id="profileName">Guest User</h2><p id="profilePhone" style="opacity:.72;font-size:11px;margin:0">Not logged in</p></div>
+  <div class="section"><div class="list">
+    <div class="list-card" onclick="showTab('bookings')"><div class="list-icon">🎟️</div><div class="grow"><b>My Bookings</b><div class="muted">Tickets and booking history</div></div></div>
+    <div class="list-card" onclick="useGPS()"><div class="list-icon">📍</div><div class="grow"><b>GPS & Nearby Park</b><div class="muted">Find the closest Entartica destination</div></div></div>
+    <div class="list-card" onclick="showToast('Support: enquiry@entartica.com')"><div class="list-icon">💬</div><div class="grow"><b>Help & Support</b><div class="muted">Contact Entartica support</div></div></div>
+    <div class="list-card" onclick="logout()"><div class="list-icon">↪</div><div class="grow"><b>Logout</b><div class="muted">Sign out of this demo</div></div></div>
+  </div></div>
+</section>
+</main>
+<nav class="bottom">
+<button class="nav active" data-tab="home" onclick="showTab('home')"><b>⌂</b>Home</button>
+<button class="nav" data-tab="parks" onclick="showTab('parks')"><b>◉</b>Parks</button>
+<button class="nav" data-tab="rides" onclick="showTab('rides')"><b>⚡</b>Rides</button>
+<button class="nav" data-tab="bookings" onclick="showTab('bookings')"><b>🎟</b>Bookings</button>
+<button class="nav" data-tab="account" onclick="showTab('account')"><b>☻</b>Account</button>
+</nav>
+</section>
+
+<div id="modal" class="modal"><div id="sheet" class="sheet"></div></div>
+<div id="toast" class="toast"></div>
+</div>
+
+<script>
+const parks=[
+ {name:"Alibaug",addr:"Hiranandani Sands, South Nagaon Beach",lat:18.6035,lng:72.8795},
+ {name:"Raipur",addr:"Jhanjh Lake, Atal Nagar-Nava Raipur",lat:21.1712,lng:81.7685},
+ {name:"Barnala",addr:"HG Eaton Plaza, NH 7, Handiaya",lat:30.3773,lng:75.5431},
+ {name:"Coimbatore",addr:"Periyakulam Lake Boat House, Ukkadam",lat:10.9957,lng:76.9550},
+ {name:"Rajsamand",addr:"Rajsamand Lake",lat:25.0676,lng:73.8798},
+ {name:"Patratu",addr:"Patratu Lake",lat:23.6177,lng:85.3070},
+ {name:"Prayagraj",addr:"Triveni Sangam / Kali Ghat area",lat:25.4300,lng:81.8500},
+ {name:"Bharatpur",addr:"Sujan Ganga Nahar area",lat:27.2152,lng:77.5030},
+ {name:"Mayali",addr:"Mayali Dam, Jashpur",lat:22.7070,lng:83.8460}
+];
+const rides=[
+ ["Jet Ski","🌊","₹1,499"],["Speed Boat","🚤","₹999"],["Fly Board","🪽","₹2,499"],["Banana Boat","🍌","₹699"],
+ ["Pontoon Ride","🛥️","₹1,299"],["Kayak","🛶","₹499"],["Aqua Cycle","🚲","₹399"],["Zorbing Ball","⚪","₹499"],
+ ["ATV Ride","🏎️","₹1,499"],["Jet Boat","⚡","₹1,999"],["Twister Ride","🌀","₹799"],["Stand-up Paddle","🏄","₹599"]
+];
+let bookingDraft={park:"",ride:"",date:"",pax:2,coupon:"",subtotal:0,discount:0,total:0};
+const $=id=>document.getElementById(id);
+
+function showScreen(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));$(id).classList.add("active")}
+function showTab(tab){
+ if(tab==="home") $("homeView").classList.remove("hidden"); else $("homeView").classList.add("hidden");
+ ["parks","rides","bookings","account"].forEach(x=>$(x+"View").classList.toggle("hidden",x!==tab));
+ document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.tab===tab));
+ if(tab==="bookings")renderBookings();
+}
+function openModal(html){$("sheet").innerHTML=html;$("modal").classList.add("show")}
+function closeModal(){$("modal").classList.remove("show")}
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+function showToast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
+
+function authLogin(){
+ $("authCard").innerHTML=`<h2>Welcome back</h2><p class="sub">Login with your mobile number to access bookings and tickets.</p>
+ <label class="field-label">Mobile Number</label><input id="loginPhone" class="input" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+ <button class="btn primary full" onclick="sendOTP(false)">Continue →</button>
+ <p class="tiny center" style="margin-top:15px">New to Entartica? <a href="#" onclick="authSignup();return false">Create account</a></p>`;
+}
+function authSignup(){
+ $("authCard").innerHTML=`<h2>Create account</h2><p class="sub">A quick signup to manage your Entartica bookings.</p>
+ <label class="field-label">Full Name</label><input id="signupName" class="input" placeholder="Enter your name">
+ <label class="field-label">Mobile Number</label><input id="signupPhone" class="input" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+ <button class="btn primary full" onclick="sendOTP(true)">Create Account →</button>
+ <p class="tiny center" style="margin-top:15px">Already registered? <a href="#" onclick="authLogin();return false">Login</a></p>`;
+}
+function sendOTP(signup){
+ let phone=signup?$("signupPhone").value.trim():$("loginPhone").value.trim(),name=signup?$("signupName").value.trim():"Guest User";
+ if(phone.length!==10 || !/^\d+$/.test(phone))return showToast("Enter a valid 10-digit mobile number.");
+ if(signup&&!name)return showToast("Please enter your full name.");
+ $("authCard").innerHTML=`<h2>Verify OTP</h2><p class="sub">We sent a 4-digit OTP to <b>+91 ${phone}</b>.</p>
+ <label class="field-label">OTP</label><input id="otp" class="input" inputmode="numeric" maxlength="4" placeholder="Enter OTP">
+ <div class="notice" style="margin:10px 0">Demo OTP: <b>1234</b></div>
+ <button class="btn primary full" onclick="verifyOTP('${name.replace(/'/g,"")}','${phone}')">Verify & Continue →</button>`;
+}
+function verifyOTP(name,phone){
+ if($("otp").value!=="1234")return showToast("For this demo use OTP 1234.");
+ localStorage.entUser=JSON.stringify({name:name||"Guest User",phone});
+ updateProfile();showScreen("appHome");showTab("home");
+}
+function updateProfile(){
+ let u=JSON.parse(localStorage.entUser||"null");if(!u)return;
+ $("profileName").textContent=u.name;$("profilePhone").textContent="+91 "+u.phone;
+ $("profileAvatar").textContent=u.name.charAt(0).toUpperCase();$("topAvatar").textContent=u.name.charAt(0).toUpperCase();
+}
+function logout(){localStorage.removeItem("entUser");authLogin();showScreen("auth");showToast("Logged out of demo.");}
+
+function rideCard(r){return `<article class="card"><div class="visual">${r[1]} ${r[0]}</div><div class="card-body"><h3>${r[0]}</h3><div class="muted">Available at selected destinations</div><div class="price">${r[2]} <span class="muted">/ person</span></div><button class="small-btn" onclick="openBooking('${r[0]}','')">Book Now</button></div></article>`}
+$("homeRides").innerHTML=rides.slice(0,4).map(rideCard).join("");
+$("rideGrid").innerHTML=rides.map(rideCard).join("");
+$("parkList").innerHTML=parks.map(p=>`<div class="list-card"><div class="list-icon">🌊</div><div class="grow"><b>${p.name}</b><div class="muted">${p.addr}</div></div><button class="map-btn" onclick="openBooking('','${p.name}')">Book</button></div>`).join("");
+$("nearbyList").innerHTML=parks.slice(0,3).map(p=>`<div class="list-card"><div class="list-icon">📍</div><div class="grow"><b>${p.name}</b><div class="muted">${p.addr}</div></div><button class="map-btn" onclick="openMap(${p.lat},${p.lng})">Map</button></div>`).join("");
+
+function openBooking(ride="",park=""){
+ bookingDraft={park:park||parks[0].name,ride:ride||rides[0][0],date:"",pax:2,coupon:"",subtotal:0,discount:0,total:0};
+ bookingStep1();
+}
+function stepbar(n){return `<div class="stepbar">${[1,2,3,4].map(i=>`<span class="${i<=n?"on":""}"></span>`).join("")}</div>`}
+function bookingStep1(){
+ openModal(`<button class="close" onclick="closeModal()">×</button><h2>Choose Your Experience</h2>${stepbar(1)}
+ <label class="field-label">Park / Location</label><select id="bp" class="input">${parks.map(p=>`<option ${p.name===bookingDraft.park?"selected":""}>${p.name}</option>`).join("")}</select>
+ <label class="field-label">Experience / Ride</label><select id="br" class="input">${rides.map(r=>`<option ${r[0]===bookingDraft.ride?"selected":""}>${r[0]} — ${r[2]}</option>`).join("")}</select>
+ <button class="btn primary full" onclick="bookingStep2()">Next: Date & Guests →</button>`);
+}
+function bookingStep2(){
+ bookingDraft.park=$("bp").value;bookingDraft.ride=$("br").value.split(" — ")[0];
+ let today=new Date().toISOString().slice(0,10);
+ openModal(`<button class="close" onclick="closeModal()">×</button><h2>Date & Guests</h2>${stepbar(2)}
+ <label class="field-label">Visit Date</label><input id="bd" class="input" type="date" min="${today}" value="${bookingDraft.date}">
+ <label class="field-label">Number of Guests / PAX</label><input id="bg" class="input" type="number" min="1" max="20" value="${bookingDraft.pax}">
+ <div class="notice">Select the date and number of guests. Pricing is calculated automatically for this demo.</div>
+ <button class="btn primary full" style="margin-top:12px" onclick="bookingStep3()">Next: Cart →</button>`);
+}
+function bookingStep3(){
+ bookingDraft.date=$("bd").value;bookingDraft.pax=Math.max(1,parseInt($("bg").value)||1);
+ if(!bookingDraft.date)return showToast("Please select your visit date.");
+ let r=rides.find(x=>x[0]===bookingDraft.ride),unit=parseInt(r[2].replace(/[₹,]/g,""));
+ bookingDraft.subtotal=unit*bookingDraft.pax;bookingDraft.discount=0;bookingDraft.total=bookingDraft.subtotal;
+ openModal(`<button class="close" onclick="closeModal()">×</button><h2>Your Cart</h2>${stepbar(3)}
+ <div class="summary"><div class="summary-row"><span>Destination</span><b>${bookingDraft.park}</b></div><div class="summary-row"><span>Experience</span><b>${bookingDraft.ride}</b></div><div class="summary-row"><span>Date</span><b>${bookingDraft.date}</b></div><div class="summary-row"><span>Guests</span><b>${bookingDraft.pax}</b></div><hr><div class="summary-row"><span>Subtotal</span><b>₹${bookingDraft.subtotal.toLocaleString()}</b></div><div class="summary-row total"><span>Total</span><span>₹${bookingDraft.total.toLocaleString()}</span></div></div>
+ <button class="btn primary full" style="margin-top:12px" onclick="bookingStep4()">Apply Coupon & Checkout →</button>`);
+}
+function bookingStep4(){
+ openModal(`<button class="close" onclick="closeModal()">×</button><h2>Coupon & Checkout</h2>${stepbar(4)}
+ <label class="field-label">Coupon Code</label><div style="display:flex;gap:8px"><input id="coupon" class="input" style="margin:0" value="ENTARTICA10" placeholder="Enter coupon"><button class="btn gold" onclick="applyCoupon()">Apply</button></div>
+ <div id="couponMsg" class="tiny" style="margin-top:7px"></div><div id="checkoutSummary" style="margin-top:14px"></div>
+ <button class="btn primary full" onclick="demoPay()">Proceed to Demo Payment →</button>`);
+ updateCheckoutSummary();
+}
+function applyCoupon(){
+ let c=$("coupon").value.trim().toUpperCase();bookingDraft.coupon=c;
+ if(c==="ENTARTICA10"){bookingDraft.discount=Math.round(bookingDraft.subtotal*.10);bookingDraft.total=bookingDraft.subtotal-bookingDraft.discount;$("couponMsg").textContent="✓ Coupon applied — 10% demo discount.";$("couponMsg").style.color="var(--green)";}
+ else {bookingDraft.discount=0;bookingDraft.total=bookingDraft.subtotal;$("couponMsg").textContent="Coupon not recognised. Try ENTARTICA10.";}
+ updateCheckoutSummary();
+}
+function updateCheckoutSummary(){
+ $("checkoutSummary").innerHTML=`<div class="summary"><div class="summary-row"><span>${bookingDraft.ride} × ${bookingDraft.pax}</span><b>₹${bookingDraft.subtotal.toLocaleString()}</b></div><div class="summary-row"><span>Discount</span><b style="color:var(--green)">− ₹${bookingDraft.discount.toLocaleString()}</b></div><hr><div class="summary-row total"><span>Payable</span><span>₹${bookingDraft.total.toLocaleString()}</span></div></div>`;
+}
+function demoPay(){
+ let id="ENT-"+Math.floor(10000000+Math.random()*89999999);
+ let arr=JSON.parse(localStorage.entBookings||"[]");
+ arr.unshift({...bookingDraft,id,status:"Confirmed",created:new Date().toISOString()});
+ localStorage.entBookings=JSON.stringify(arr);
+ openModal(`<div class="success"><div class="success-mark">✓</div><span class="status">BOOKING CONFIRMED</span><h2 style="margin:13px 0 5px">Payment Successful</h2><p class="muted">Your demo booking has been generated successfully.</p><div class="summary" style="text-align:left;margin-top:15px"><div class="summary-row"><span>Booking ID</span><b>${id}</b></div><div class="summary-row"><span>Park</span><b>${bookingDraft.park}</b></div><div class="summary-row"><span>Experience</span><b>${bookingDraft.ride}</b></div><div class="summary-row"><span>Date / Guests</span><b>${bookingDraft.date} / ${bookingDraft.pax}</b></div><div class="summary-row total"><span>Paid</span><span>₹${bookingDraft.total.toLocaleString()}</span></div></div><button class="btn gold full" style="margin-top:12px" onclick="showTicket('${id}')">View QR E-Ticket →</button></div>`);
+}
+function showTicket(id){
+ let b=JSON.parse(localStorage.entBookings||"[]").find(x=>x.id===id);if(!b)return;
+ openModal(`<button class="close" onclick="closeModal()">×</button><div class="success"><span class="status">VALID E-TICKET</span><h2 style="margin-top:12px">${b.id}</h2><div class="qr"></div><b>${b.ride}</b><p class="muted">${b.park}<br>${b.date} • ${b.pax} guest(s)</p><div class="summary" style="text-align:left"><div class="summary-row"><span>Status</span><b style="color:var(--green)">Confirmed</b></div><div class="summary-row"><span>Paid</span><b>₹${b.total.toLocaleString()}</b></div></div><button class="btn primary full" style="margin-top:12px" onclick="closeModal();showTab('bookings')">Go to My Bookings</button></div>`);
+}
+function renderBookings(){
+ let arr=JSON.parse(localStorage.entBookings||"[]");
+ $("bookingList").innerHTML=arr.length?arr.map(b=>`<div class="booking"><div class="section-head"><b>${b.ride}</b><span class="status">${b.status}</span></div><div class="muted">${b.park} • ${b.date} • ${b.pax} guest(s)</div><div class="section-head" style="margin:10px 0 0"><b>${b.id}</b><b>₹${Number(b.total).toLocaleString()}</b></div><button class="btn outline full" style="margin-top:9px" onclick="showTicket('${b.id}')">Open E-Ticket</button></div>`).join(""):`<div class="empty"><div style="font-size:30px;margin-bottom:8px">🎟️</div>No bookings yet.<br><br><button class="btn primary" onclick="openBooking()">Create Demo Booking</button></div>`;
+}
+function useGPS(){
+ if(!navigator.geolocation)return showToast("GPS is not supported by this browser.");
+ showToast("Requesting location permission…");
+ navigator.geolocation.getCurrentPosition(pos=>{
+   const lat=pos.coords.latitude,lng=pos.coords.longitude;
+   const nearest=parks.map(p=>({...p,d:distance(lat,lng,p.lat,p.lng)})).sort((a,b)=>a.d-b.d)[0];
+   showToast(`Nearest demo park: ${nearest.name} • ${nearest.d.toFixed(0)} km away`);
+   setTimeout(()=>openMap(nearest.lat,nearest.lng),800);
+ },()=>showToast("Location permission denied. Please allow GPS access."));
+}
+function distance(a,b,c,d){const R=6371,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,q=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(q))}
+function openMap(lat,lng){window.open(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,"_blank")}
+
+$("splash").addEventListener("click",()=>showScreen("auth"));
+setTimeout(()=>{let u=localStorage.entUser;if(u){updateProfile();showScreen("appHome");}else{authLogin();showScreen("auth");}},1800);
+</script>
+</body>
+</html>
